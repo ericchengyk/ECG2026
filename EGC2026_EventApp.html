@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIT Engineering Green Careers 2026</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#080f0a}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#e4ede6;-webkit-font-smoothing:antialiased}
+:root{
+  --bg0:#080f0a;
+  --bg1:#0d1a10;
+  --bg2:#112115;
+  --bg3:#16291a;
+  --bg4:#1c3322;
+  --bg5:#22402a;
+  --green:#3ddc6e;
+  --green2:#22c45e;
+  --lime:#a3e635;
+  --teal:#2dd4bf;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --text:#e4ede6;
+  --text2:#8aab90;
+  --text3:#4d7055;
+  --border:#1e3a24;
+  --border2:#2a4d32;
+  --border3:#38664a;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 2px 16px rgba(0,0,0,.4);
+}
+
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg0);position:relative}
+
+/* TOP BAR */
+.top-bar{
+  background:var(--bg1);
+  border-bottom:1px solid var(--border);
+  padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.logo-mark{
+  display:flex;align-items:center;gap:10px;
+}
+.logo-leaf{
+  width:32px;height:32px;background:linear-gradient(135deg,var(--green2),var(--lime));
+  border-radius:50% 20% 50% 20%;
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.logo-text{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--green);line-height:1.1}
+.logo-sub{font-size:10px;color:var(--text2);font-weight:400;letter-spacing:.3px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.notif-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--amber);
+  animation:blink 1.5s infinite;flex-shrink:0;
+}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding-bottom:82px}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;
+  background:var(--bg1);border-top:1px solid var(--border);
+  display:flex;z-index:100;
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:10px 2px 8px;border:none;background:transparent;
+  color:var(--text3);cursor:pointer;transition:.2s;
+  font-size:9px;font-family:inherit;gap:3px;position:relative;
+  letter-spacing:.2px;font-weight:500;
+}
+.nav-btn.active{color:var(--green)}
+.nav-btn.active .nav-icon{background:var(--bg4);border-color:var(--border3)}
+.nav-icon{
+  width:34px;height:26px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid transparent;transition:.2s;
+}
+.nav-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-badge{
+  position:absolute;top:6px;right:calc(50% - 20px);
+  background:var(--amber);color:#000;border-radius:10px;
+  font-size:8px;font-weight:700;padding:1px 5px;min-width:14px;text-align:center;
+  line-height:1.4;
+}
+
+/* CARDS */
+.section{padding:18px 16px}
+.card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;margin-bottom:12px;
+}
+.card-green{border-color:var(--green2);background:linear-gradient(135deg,var(--bg2),var(--bg3))}
+.card-glow{box-shadow:0 0 20px rgba(61,220,110,.08)}
+
+/* TYPOGRAPHY */
+.page-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:3px;line-height:1.1}
+.page-sub{font-size:13px;color:var(--text2);margin-bottom:18px}
+.section-label{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px}
+
+/* FORMS */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-weight:600;letter-spacing:.2px}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);
+  color:var(--text);border-radius:var(--radius-sm);padding:10px 13px;
+  font-size:14px;font-family:inherit;outline:none;transition:.2s;
+  appearance:none;-webkit-appearance:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);background:var(--bg4)}
+.field select option{background:var(--bg3)}
+.field textarea{resize:vertical;min-height:60px}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 20px;border-radius:var(--radius-sm);border:none;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;transition:.15s;text-align:center;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--green2);color:#04140a}
+.btn-primary:hover{background:var(--green)}
+.btn-outline{background:transparent;color:var(--green2);border:1px solid var(--green2)}
+.btn-outline:hover{background:var(--bg3)}
+.btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--border3)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:6px 13px;font-size:12px;border-radius:7px}
+.btn-full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.pill-green{background:#0a2e14;color:var(--green2);border:1px solid #1a5a2a}
+.pill-lime{background:#1a2e08;color:var(--lime);border:1px solid #2e5010}
+.pill-teal{background:#062220;color:var(--teal);border:1px solid #0e3e3a}
+.pill-amber{background:#2a1e06;color:var(--amber);border:1px solid #4a3210}
+.pill-red{background:#2a0a0a;color:var(--red);border:1px solid #4a1414}
+.pill-muted{background:var(--bg4);color:var(--text2);border:1px solid var(--border2)}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 12px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1}
+.stat-lbl{font-size:11px;color:var(--text2);margin-top:3px}
+
+/* ALERTS */
+.alert{border-radius:var(--radius-sm);padding:12px 14px;font-size:13px;margin-bottom:12px;border-left:3px solid}
+.alert-green{background:#071a0c;border-color:var(--green2);color:var(--green2)}
+.alert-amber{background:#1a1006;border-color:var(--amber);color:var(--amber)}
+.alert-info{background:#0a1a2a;border-color:var(--teal);color:var(--teal)}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:16px 0}
+
+/* PROGRESS */
+.prog-bar{height:5px;background:var(--bg4);border-radius:3px;overflow:hidden;margin:6px 0}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green2),var(--lime));border-radius:3px;transition:.5s}
+
+/* TABS */
+.tab-bar{display:flex;background:var(--bg3);border-radius:var(--radius-sm);padding:3px;gap:2px;margin-bottom:16px}
+.tab-item{flex:1;padding:8px 4px;border:none;background:transparent;color:var(--text2);border-radius:7px;cursor:pointer;font-size:12px;font-family:inherit;font-weight:600;transition:.15s}
+.tab-item.active{background:var(--green2);color:#04140a}
+
+/* TIMELINE */
+.tl-wrap{display:flex;gap:11px;margin-bottom:0}
+.tl-spine{display:flex;flex-direction:column;align-items:center;width:12px;padding-top:3px}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.tl-dot-active{background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.tl-dot-done{background:var(--text3)}
+.tl-dot-upcoming{background:var(--green2)}
+.tl-line{width:1px;flex:1;min-height:14px;background:var(--border2);margin:3px 0}
+.tl-card{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;margin-bottom:10px;transition:.2s}
+.tl-card-active{border-color:var(--teal);background:linear-gradient(135deg,#062220,#0a1a10)}
+.tl-card-done{opacity:.45}
+
+/* COMPANIES */
+.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.co-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:13px 8px 10px;text-align:center;cursor:pointer;transition:.2s;
+}
+.co-card:hover{border-color:var(--border3);background:var(--bg3)}
+.co-card.visited{border-color:var(--green2);background:var(--bg3)}
+.co-logo{
+  width:44px;height:44px;border-radius:10px;margin:0 auto 7px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:14px;
+}
+.co-name{font-size:10px;font-weight:600;color:var(--text);line-height:1.25;margin-bottom:2px}
+.co-sector{font-size:9px;color:var(--text2)}
+.co-booth{font-size:9px;color:var(--text3);margin-top:2px}
+
+/* HALL MAP */
+.hall-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin-bottom:14px}
+.hall-map{position:relative;width:100%;height:220px;background:var(--bg4);border-radius:8px;overflow:hidden;border:1px solid var(--border2)}
+.booth-cell{
+  position:absolute;border-radius:6px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:8px;font-weight:700;
+  cursor:pointer;transition:.2s;text-align:center;padding:3px;
+  border:1px solid;
+}
+.booth-cell:hover{transform:scale(1.08);z-index:10}
+.hall-label{position:absolute;font-size:9px;color:var(--text3);font-weight:500}
+.entrance-bar{position:absolute;bottom:0;left:0;right:0;height:22px;background:var(--bg3);border-top:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text2);font-weight:600;letter-spacing:1px}
+
+/* QA */
+.qa-wrap{background:var(--bg2);border:1px solid var(--green2);border-radius:var(--radius);padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
+.qa-wrap::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:var(--green2);opacity:.04;border-radius:50%}
+.qa-timer{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--lime)}
+.qa-opt{
+  background:var(--bg3);border:1px solid var(--border2);border-radius:8px;
+  padding:11px 14px;margin:8px 0;cursor:pointer;transition:.2s;font-size:13px;
+  display:flex;align-items:center;gap:10px;
+}
+.qa-opt:hover{border-color:var(--border3);background:var(--bg4)}
+.qa-opt.sel{border-color:var(--teal);background:#062220;color:var(--teal)}
+.qa-opt.correct{border-color:var(--green2);background:#071a0c;color:var(--green2)}
+.qa-opt.wrong{border-color:var(--red);background:#1a0606;color:var(--red)}
+.qa-letter{width:22px;height:22px;border-radius:5px;background:var(--bg5);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;flex-shrink:0}
+
+/* ENGAGEMENT */
+.eng-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.eng-row:last-child{border-bottom:none}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.photo-add{aspect-ratio:1;background:var(--bg3);border:1px dashed var(--border3);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;font-size:11px;color:var(--text3);gap:4px}
+.photo-add:hover{border-color:var(--green2);color:var(--green2)}
+.photo-thumb{aspect-ratio:1;border-radius:8px;overflow:hidden}
+.photo-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* QR */
+.qr-box{background:#fff;border-radius:10px;padding:14px;display:inline-flex;justify-content:center}
+
+/* HERO BANNER */
+.hero{
+  background:linear-gradient(160deg,#071a0c 0%,#0d2a14 50%,#071a10 100%);
+  border-bottom:1px solid var(--border);
+  padding:22px 18px 18px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:180px;height:180px;
+  background:radial-gradient(circle,rgba(61,220,110,.12) 0%,transparent 70%);
+}
+.hero-eyebrow{font-size:10px;font-weight:700;color:var(--green2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.hero-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--text);line-height:1.1;margin-bottom:6px}
+.hero-title span{color:var(--green)}
+.hero-meta{font-size:12px;color:var(--text2)}
+
+/* SURVEY OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:20px}
+.overlay-card{background:var(--bg1);border:1px solid var(--border2);border-radius:var(--radius);padding:22px;width:100%;max-width:440px;margin:auto}
+
+/* CHECKIN */
+.checkin-card{
+  background:linear-gradient(135deg,#071a0c,#062220);
+  border:1px solid var(--green2);border-radius:var(--radius);
+  padding:20px;margin-bottom:14px;
+}
+
+/* COMPANY DETAIL */
+.co-detail{
+  background:var(--bg2);border-radius:var(--radius);
+  border:1px solid var(--border2);margin-bottom:12px;overflow:hidden;
+}
+.co-detail-head{padding:16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.co-detail-body{padding:14px 16px}
+
+/* RATING */
+.rating-row{display:flex;gap:7px;flex-wrap:wrap}
+.rating-btn{
+  width:42px;height:42px;border-radius:8px;border:1px solid var(--border2);
+  background:var(--bg3);color:var(--text2);cursor:pointer;
+  font-size:13px;font-weight:700;font-family:'Syne',sans-serif;transition:.15s;
+}
+.rating-btn:hover{border-color:var(--border3)}
+.rating-btn.sel{background:var(--green2);color:#04140a;border-color:var(--green2)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:2px}
+
+/* ADMIN */
+.admin-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:11px 13px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px}
+
+/* CATEGORY CHIP */
+.cat-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600;margin-top:3px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef,useCallback}=React;
+
+/* ─── CONSTANTS ─── */
+const EVENT={
+  name:'Engineering Green Careers 2026',
+  shortName:'EGC 2026',
+  date:'Friday, 20 March 2026',
+  venue:'SIT@Dover, The Agora & Exhibition Hall',
+  adminPassword:'EGC2026admin'
+};
+
+const PROGRAMMES=[
+  'Bachelor of Engineering (Civil Engineering)',
+  'Bachelor of Engineering (Electrical Engineering)',
+  'Bachelor of Engineering (Electronics Engineering)',
+  'Bachelor of Engineering (Mechanical Engineering)',
+  'Bachelor of Engineering (Chemical Engineering)',
+  'Bachelor of Engineering with Business (Biomedical Engineering)',
+  'Bachelor of Engineering (Industrial & Systems Engineering)',
+  'Bachelor of Science (Applied Mathematics)',
+  'Bachelor of Science (Computer Science)',
+  'Bachelor of Science (Information and Communications Technology)',
+  'Bachelor of Science (Nursing)',
+  'Bachelor of Science (Occupational Therapy)',
+  'Bachelor of Science (Physiotherapy)',
+  'Bachelor of Science (Diagnostic Radiography)',
+  'Bachelor of Science (Radiation Therapy)',
+  'Bachelor of Science (Accountancy)',
+  'Bachelor of Science (Business Administration)',
+  'Bachelor of Science (Industrial Design)',
+  'Bachelor of Integrated Design',
+  'Other'
+];
+
+const SECTOR_COLORS={
+  'Renewable Energy':   {bg:'#0a2214',fg:'#3ddc6e',border:'#1a4228'},
+  'Green Engineering':  {bg:'#0a1e14',fg:'#22c45e',border:'#163a22'},
+  'Water & Waste':      {bg:'#062220',fg:'#2dd4bf',border:'#0e3e3a'},
+  'Sustainability':     {bg:'#1a2208',fg:'#a3e635',border:'#2e4010'},
+  'Green Transport':    {bg:'#1a1a06',fg:'#fbbf24',border:'#3a3410'},
+  'Smart Cities':       {bg:'#061a22',fg:'#38bdf8',border:'#0e3040'},
+  'Government':         {bg:'#1a0a1a',fg:'#e879f9',border:'#3a1840'},
+};
+
+const COMPANIES=[
+  {id:1, name:'SunPath Energy',       abbr:'SP', booth:'A1', sector:'Renewable Energy',  logoColor:'#3ddc6e'},
+  {id:2, name:'WindRise SG',          abbr:'WR', booth:'A2', sector:'Renewable Energy',  logoColor:'#22c45e'},
+  {id:3, name:'HydroPower Asia',      abbr:'HP', booth:'A3', sector:'Renewable Energy',  logoColor:'#2dd4bf'},
+  {id:4, name:'EcoBuilt Consultants', abbr:'EB', booth:'B1', sector:'Green Engineering', logoColor:'#a3e635'},
+  {id:5, name:'GreenStruct Eng',      abbr:'GS', booth:'B2', sector:'Green Engineering', logoColor:'#4ade80'},
+  {id:6, name:'SustainBuild Pte',     abbr:'SB', booth:'B3', sector:'Green Engineering', logoColor:'#86efac'},
+  {id:7, name:'AquaCycle SG',         abbr:'AC', booth:'C1', sector:'Water & Waste',     logoColor:'#38bdf8'},
+  {id:8, name:'ZeroWaste Tech',       abbr:'ZW', booth:'C2', sector:'Water & Waste',     logoColor:'#67e8f9'},
+  {id:9, name:'GreenMind Advisory',   abbr:'GM', booth:'D1', sector:'Sustainability',    logoColor:'#bef264'},
+  {id:10,name:'CarbonEdge Consulting',abbr:'CE', booth:'D2', sector:'Sustainability',    logoColor:'#d9f99d'},
+  {id:11,name:'EcoMobility SG',       abbr:'EM', booth:'E1', sector:'Green Transport',   logoColor:'#fbbf24'},
+  {id:12,name:'ElecTrans Pte',        abbr:'ET', booth:'E2', sector:'Green Transport',   logoColor:'#fde68a'},
+  {id:13,name:'SmartGreen Systems',   abbr:'SG', booth:'F1', sector:'Smart Cities',      logoColor:'#38bdf8'},
+  {id:14,name:'UrbanEco Tech',        abbr:'UE', booth:'F2', sector:'Smart Cities',      logoColor:'#7dd3fc'},
+  {id:15,name:'EDB Green Division',   abbr:'EDB',booth:'G1', sector:'Government',        logoColor:'#e879f9'},
+];
+
+const SCHEDULE=[
+  {id:1,time:'08:30',title:'Registration & Welcome Coffee',location:'Foyer, Level 1',status:'done'},
+  {id:2,time:'09:15',title:'Opening Address by SIT Deputy President (Academic)',location:'The Agora, Level 2',status:'done'},
+  {id:3,time:'09:30',title:'Keynote: "Engineering Singapore\'s Green Future"',location:'The Agora, Level 2',status:'active'},
+  {id:4,time:'10:15',title:'Panel: Career Pathways in Green Engineering',location:'The Agora, Level 2',status:'upcoming'},
+  {id:5,time:'11:15',title:'Company Booth Networking Session 1',location:'Exhibition Hall, Level 1',status:'upcoming'},
+  {id:6,time:'12:30',title:'Lunch & Informal Networking',location:'Atrium, Level 3',status:'upcoming'},
+  {id:7,time:'13:30',title:'Industry Workshop: "Green Skills for Engineers"',location:'Seminar Rooms 301–303',status:'upcoming'},
+  {id:8,time:'14:30',title:'Company Booth Networking Session 2',location:'Exhibition Hall, Level 1',status:'upcoming'},
+  {id:9,time:'15:30',title:'Speed Mentoring with Industry Professionals',location:'Innovation Lab, Level 2',status:'upcoming'},
+  {id:10,time:'16:30',title:'Closing Ceremony & Sustainability Pledge',location:'The Agora, Level 2',status:'upcoming'},
+];
+
+const QA_INITIAL=[
+  {id:1,question:'Which renewable energy source has the highest installed capacity globally as of 2024?',options:['Solar PV','Wind Energy','Hydropower','Geothermal'],correct:2,points:50,active:true,answered:{}},
+  {id:2,question:'What does "Net Zero by 2050" mean for Singapore\'s engineering sector?',options:['Zero imports of fossil fuels','Balancing GHG emissions with removals','Stopping all construction activities','Using only solar power'],correct:1,points:75,active:false,answered:{}},
+  {id:3,question:'The Green Mark scheme in Singapore is administered by which agency?',options:['NEA','BCA','EDB','LTA'],correct:1,points:50,active:false,answered:{}},
+  {id:4,question:'Which engineering discipline is MOST directly involved in designing carbon capture systems?',options:['Civil Engineering','Electrical Engineering','Chemical Engineering','Industrial Engineering'],correct:2,points:100,active:false,answered:{}},
+  {id:5,question:'Singapore\'s target for solar energy deployment by 2030 is:',options:['1 GWp','2 GWp','4 GWp','6 GWp'],correct:1,points:75,active:false,answered:{}},
+];
+
+const SURVEY_INITIAL=[
+  {id:1,type:'rating',question:'How would you rate your overall experience at EGC 2026?'},
+  {id:2,type:'rating',question:'How well did the event improve your understanding of green career pathways?'},
+  {id:3,type:'rating',question:'How useful were the company booth interactions?'},
+  {id:4,type:'text',question:'Which company or session did you find most valuable and why?'},
+  {id:5,type:'rating',question:'How confident are you about pursuing a green engineering career after today?'},
+  {id:6,type:'text',question:'What topics or companies would you like to see at future green career events?'},
+];
+
+/* ─── HALL MAP LAYOUT ─── */
+// 15 booths in a 3-aisle layout (A–G rows, 2 booths each except G)
+const BOOTH_LAYOUT=[
+  {id:1, x:3,  y:6,  w:27,h:36},
+  {id:2, x:32, y:6,  w:27,h:36},
+  {id:3, x:61, y:6,  w:27,h:36},
+  {id:4, x:3,  y:50, w:27,h:36},
+  {id:5, x:32, y:50, w:27,h:36},
+  {id:6, x:61, y:50, w:27,h:36},
+  {id:7, x:3,  y:94, w:27,h:36},
+  {id:8, x:32, y:94, w:27,h:36},
+  {id:9, x:61, y:94, w:27,h:36},
+  {id:10,x:3,  y:138,w:27,h:36},
+  {id:11,x:32, y:138,w:27,h:36},
+  {id:12,x:61, y:138,w:27,h:36},
+  {id:13,x:3,  y:182,w:27,h:34},
+  {id:14,x:32, y:182,w:27,h:34},
+  {id:15,x:61, y:182,w:27,h:34},
+];
+
+/* ─── HELPERS ─── */
+function genID(){return Math.random().toString(36).substr(2,9).toUpperCase()}
+function fmtTime(s){return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+
+/* ─── QR COMPONENT ─── */
+function QRComp({data,size=150}){
+  const ref=useRef(null);
+  useEffect(()=>{
+    if(!ref.current||!data)return;
+    ref.current.innerHTML='';
+    try{new QRCode(ref.current,{text:data,width:size,height:size,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});}
+    catch{ref.current.innerHTML=`<div style="width:${size}px;height:${size}px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;color:#333;padding:8px;text-align:center">${data.substr(0,24)}…</div>`;}
+  },[data,size]);
+  return <div ref={ref}/>;
+}
+
+/* ─── MAIN APP ─── */
+function App(){
+  const [tab,setTab]=useState('home');
+  const [students,setStudents]=useState([]);
+  const [currentStudent,setCurrentStudent]=useState(null);
+  const [companies,setCompanies]=useState(COMPANIES);
+  const [schedule,setSchedule]=useState(SCHEDULE);
+  const [qaList,setQaList]=useState(QA_INITIAL);
+  const [surveyQs,setSurveyQs]=useState(SURVEY_INITIAL);
+  const [adminUnlocked,setAdminUnlocked]=useState(false);
+  const [adminTab,setAdminTab]=useState('qa');
+  const [adminPw,setAdminPw]=useState('');
+  const [showSurvey,setShowSurvey]=useState(false);
+  const [surveyDone,setSurveyDone]=useState(false);
+  const [surveyAnswers,setSurveyAnswers]=useState({});
+  const [qaTimer,setQaTimer]=useState(1800);
+  const [qaNotif,setQaNotif]=useState(false);
+  const [boothsVisited,setBoothsVisited]=useState([]);
+  const [connections,setConnections]=useState([]);
+  const [qaPoints,setQaPoints]=useState(0);
+  const [photos,setPhotos]=useState([]);
+  const [selectedCo,setSelectedCo]=useState(null);
+  const [regDone,setRegDone]=useState(false);
+  const [regData,setRegData]=useState(null);
+  const [checkinMode,setCheckinMode]=useState(false);
+  const [scanVal,setScanVal]=useState('');
+  const [form,setForm]=useState({name:'',email:'',studentId:'',programme:'',admYear:''});
+  const [newQA,setNewQA]=useState({question:'',options:['','','',''],correct:0,points:50});
+  const [newSQ,setNewSQ]=useState({type:'rating',question:''});
+  const [addCoMode,setAddCoMode]=useState(false);
+  const [newCo,setNewCo]=useState({name:'',abbr:'',booth:'',sector:'',logoColor:'#3ddc6e'});
+  const [schedEdit,setSchedEdit]=useState(false);
+  const fileRef=useRef(null);
+
+  /* 30-min QA timer */
+  useEffect(()=>{
+    const iv=setInterval(()=>setQaTimer(t=>{
+      if(t<=1){setQaNotif(true);return 1800;}
+      return t-1;
+    }),1000);
+    return()=>clearInterval(iv);
+  },[]);
+
+  const activeQA=qaList.filter(q=>q.active);
+
+  function handleRegister(e){
+    e.preventDefault();
+    const id=genID();
+    const qrData=`EGC2026-${id}-${form.studentId}`;
+    const s={...form,id,qrData,ts:new Date().toISOString()};
+    setStudents(p=>[...p,s]);
+    setCurrentStudent(s);
+    setRegData(s);
+    setRegDone(true);
+  }
+
+  function handleCheckin(e){
+    e.preventDefault();
+    const found=students.find(s=>s.qrData===scanVal||s.studentId===scanVal);
+    if(found){setCurrentStudent(found);setCheckinMode(false);setScanVal('');setTab('schedule');}
+    else alert('Student not found. Please register first.');
+  }
+
+  function answerQA(qaId,optIdx){
+    if(!currentStudent)return;
+    const qa=qaList.find(q=>q.id===qaId);
+    if(!qa||qa.answered[currentStudent.id]!==undefined)return;
+    const correct=optIdx===qa.correct;
+    setQaList(l=>l.map(q=>q.id===qaId?{...q,answered:{...q.answered,[currentStudent.id]:optIdx}}:q));
+    if(correct)setQaPoints(p=>p+qa.points);
+  }
+
+  function visitBooth(co){
+    if(!boothsVisited.includes(co.id))setBoothsVisited(p=>[...p,co.id]);
+    setSelectedCo(co);
+  }
+
+  function connectRep(coId){
+    if(!connections.includes(coId))setConnections(p=>[...p,coId]);
+  }
+
+  function addQA(e){
+    e.preventDefault();
+    if(!newQA.question)return;
+    setQaList(l=>[...l,{...newQA,id:Date.now(),active:false,answered:{}}]);
+    setNewQA({question:'',options:['','','',''],correct:0,points:50});
+  }
+
+  function addSQ(e){
+    e.preventDefault();
+    if(!newSQ.question)return;
+    setSurveyQs(l=>[...l,{...newSQ,id:Date.now()}]);
+    setNewSQ({type:'rating',question:''});
+  }
+
+  function addCo(e){
+    e.preventDefault();
+    setCompanies(p=>[...p,{...newCo,id:Date.now()}]);
+    setNewCo({name:'',abbr:'',booth:'',sector:'',logoColor:'#3ddc6e'});
+    setAddCoMode(false);
+  }
+
+  function toggleQA(id){setQaList(l=>l.map(q=>q.id===id?{...q,active:!q.active}:q))}
+  function toggleSched(id,status){setSchedule(l=>l.map(s=>s.id===id?{...s,status}:s))}
+  function submitSurvey(){setSurveyDone(true);setShowSurvey(false);}
+  function adminLogin(e){e.preventDefault();if(adminPw===EVENT.adminPassword){setAdminUnlocked(true);setAdminPw('');}else alert('Incorrect password');}
+
+  const sectorGroups=[...new Set(companies.map(c=>c.sector))];
+
+  /* ── RENDER ── */
+  return(
+    <div className="app">
+      {/* TOP BAR */}
+      <div className="top-bar">
+        <div className="logo-mark">
+          <div className="logo-leaf">🌿</div>
+          <div>
+            <div className="logo-text">EGC 2026</div>
+            <div className="logo-sub">Engineering Green Careers</div>
+          </div>
+        </div>
+        <div className="top-actions">
+          {qaNotif&&(
+            <span className="pill pill-amber" style={{cursor:'pointer',fontSize:10}} onClick={()=>{setQaNotif(false);setTab('qa')}}>
+              🔔 Q&amp;A Live
+            </span>
+          )}
+          {currentStudent&&(
+            <span className="pill pill-green" style={{fontSize:10}}>
+              ✓ {currentStudent.name.split(' ')[0]}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* MAIN CONTENT */}
+      <div className="main">
+
+        {/* ── HOME / REGISTER ── */}
+        {tab==='home'&&(
+          <div>
+            <div className="hero">
+              <div className="hero-eyebrow">SIT Sectoral Event · 20 March 2026</div>
+              <div className="hero-title">Engineering<br/><span>Green Careers</span> 2026</div>
+              <div className="hero-meta">SIT@Dover · The Agora &amp; Exhibition Hall</div>
+              <div style={{display:'flex',gap:6,marginTop:10,flexWrap:'wrap'}}>
+                <span className="pill pill-green" style={{fontSize:10}}>15 Companies</span>
+                <span className="pill pill-lime" style={{fontSize:10}}>Green Sector</span>
+                <span className="pill pill-teal" style={{fontSize:10}}>500+ Students</span>
+              </div>
+            </div>
+            <div className="section">
+              {!regDone?(
+                <>
+                  {!checkinMode&&(
+                    <div className="alert alert-green" style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+                      <span>Already registered? Check in here.</span>
+                      <button className="btn btn-outline btn-sm" onClick={()=>setCheckinMode(true)}>Check In</button>
+                    </div>
+                  )}
+                  {checkinMode&&(
+                    <form onSubmit={handleCheckin}>
+                      <div className="checkin-card">
+                        <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:15,marginBottom:10,color:'var(--green)'}}>📱 Event Day Check-in</div>
+                        <div className="field">
+                          <label>Your QR Code value or Student ID</label>
+                          <input value={scanVal} onChange={e=>setScanVal(e.target.value)} placeholder="EGC2026-XXXXXXX or 2312345A" required/>
+                        </div>
+                        <div style={{display:'flex',gap:8}}>
+                          <button type="submit" className="btn btn-primary" style={{flex:1}}>Check In →</button>
+                          <button type="button" className="btn btn-ghost" onClick={()=>setCheckinMode(false)}>Cancel</button>
+                        </div>
+                      </div>
+                    </form>
+                  )}
+                  <div className="page-title">Register</div>
+                  <div className="page-sub">Complete your registration to receive your event QR code</div>
+                  <form onSubmit={handleRegister}>
+                    <div className="card">
+                      <div className="field">
+                        <label>Full Name (as per NRIC / FIN)</label>
+                        <input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="E.g. Tan Wei Ming"/>
+                      </div>
+                      <div className="field">
+                        <label>SIT Student Email</label>
+                        <input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="s12345678A@student.singaporetech.edu.sg"/>
+                      </div>
+                      <div className="field">
+                        <label>Student ID</label>
+                        <input required value={form.studentId} onChange={e=>setForm({...form,studentId:e.target.value})} placeholder="E.g. 2312345A"/>
+                      </div>
+                      <div className="field">
+                        <label>Degree Programme</label>
+                        <select required value={form.programme} onChange={e=>setForm({...form,programme:e.target.value})}>
+                          <option value="">Select your programme</option>
+                          {PROGRAMMES.map(p=><option key={p} value={p}>{p}</option>)}
+                        </select>
+                      </div>
+                      <div className="field">
+                        <label>Admission Year</label>
+                        <select required value={form.admYear} onChange={e=>setForm({...form,admYear:e.target.value})}>
+                          <option value="">Select year</option>
+                          {[2021,2022,2023,2024,2025].map(y=><option key={y} value={y}>{y}</option>)}
+                        </select>
+                      </div>
+                    </div>
+                    <button type="submit" className="btn btn-primary btn-full">Register &amp; Get QR Code →</button>
+                  </form>
+                </>
+              ):(
+                <div style={{textAlign:'center',paddingTop:8}}>
+                  <div style={{fontSize:44,marginBottom:8}}>🌱</div>
+                  <div className="page-title" style={{textAlign:'center',marginBottom:4}}>You're Registered!</div>
+                  <div className="page-sub" style={{textAlign:'center'}}>Save or screenshot your QR code below</div>
+                  <div className="card card-green card-glow" style={{textAlign:'center',padding:20}}>
+                    <div style={{fontSize:12,color:'var(--text2)',marginBottom:3}}>{regData.name}</div>
+                    <div style={{fontSize:11,color:'var(--text3)',marginBottom:14}}>{regData.studentId} · Admitted {regData.admYear}</div>
+                    <div style={{display:'flex',justifyContent:'center',marginBottom:12}}>
+                      <div className="qr-box"><QRComp data={regData.qrData} size={140}/></div>
+                    </div>
+                    <div style={{fontSize:11,color:'var(--green)',fontFamily:"'Syne',sans-serif",fontWeight:700,letterSpacing:'1px',marginBottom:4}}>{regData.qrData}</div>
+                    <div style={{fontSize:10,color:'var(--text3)'}}>Present this code at the event entrance</div>
+                  </div>
+                  <div className="alert alert-green" style={{textAlign:'left'}}>
+                    ✅ In a live deployment, this QR code would be emailed to <b>{regData.email}</b>
+                  </div>
+                  <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginTop:4}}>
+                    <button className="btn btn-outline" onClick={()=>setTab('schedule')}>View Schedule</button>
+                    <button className="btn btn-primary" onClick={()=>setTab('companies')}>Explore Booths →</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* ── SCHEDULE ── */}
+        {tab==='schedule'&&(
+          <div className="section">
+            <div className="page-title">Programme</div>
+            <div className="page-sub">{EVENT.date} · {EVENT.venue}</div>
+            <div className="stats-grid">
+              <div className="stat-card">
+                <div className="stat-num" style={{color:'var(--teal)'}}>{schedule.filter(s=>s.status==='active').length}</div>
+                <div className="stat-lbl">Happening Now</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-num" style={{color:'var(--green2)'}}>{schedule.filter(s=>s.status==='upcoming').length}</div>
+                <div className="stat-lbl">Upcoming</div>
+              </div>
+            </div>
+            {schedule.map((item,i)=>(
+              <div key={item.id} className="tl-wrap">
+                <div className="tl-spine">
+                  <div className={`tl-dot tl-dot-${item.status}`}/>
+                  {i<schedule.length-1&&<div className="tl-line"/>}
+                </div>
+                <div className={`tl-card ${item.status==='active'?'tl-card-active':''} ${item.status==='done'?'tl-card-done':''}`}>
+                  <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:6}}>
+                    <div style={{flex:1}}>
+                      <div style={{fontSize:10,color:'var(--text2)',fontWeight:700,marginBottom:2,fontFamily:"'Syne',sans-serif"}}>{item.time}</div>
+                      <div style={{fontSize:13,fontWeight:600,lineHeight:1.35,marginBottom:4}}>{item.title}</div>
+                      <div style={{fontSize:11,color:'var(--text2)'}}>📍 {item.location}</div>
+                    </div>
+                    {item.status==='active'&&<span className="pill pill-teal" style={{flexShrink:0}}>Live</span>}
+                    {item.status==='done'&&<span className="pill pill-muted" style={{flexShrink:0}}>Done</span>}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* ── COMPANIES ── */}
+        {tab==='companies'&&(
+          <div className="section">
+            <div className="page-title">Company Booths</div>
+            <div className="page-sub">{companies.length} participating companies · Tap to explore</div>
+
+            {/* Hall Map */}
+            <div className="hall-wrap">
+              <div className="section-label" style={{marginBottom:10}}>Exhibition Hall — Booth Map</div>
+              <div className="hall-map">
+                <div className="hall-label" style={{top:4,left:4}}>Row A–C</div>
+                <div className="hall-label" style={{top:4,right:4}}>Row D–G</div>
+                {BOOTH_LAYOUT.map(pos=>{
+                  const co=companies.find(c=>c.id===pos.id);
+                  if(!co)return null;
+                  const visited=boothsVisited.includes(co.id);
+                  return(
+                    <div key={pos.id} className="booth-cell"
+                      onClick={()=>visitBooth(co)}
+                      style={{
+                        left:`${pos.x}%`,top:`${pos.y}%`,
+                        width:`${pos.w}%`,height:`${pos.h}px`,
+                        background: visited ? co.logoColor+'33' : co.logoColor+'15',
+                        borderColor: visited ? co.logoColor+'88' : co.logoColor+'44',
+                        color: co.logoColor,
+                      }}>
+                      <span style={{fontFamily:"'Syne',sans-serif",fontSize:8,fontWeight:800}}>{co.booth}</span>
+                      <span style={{fontSize:7,opacity:.85,marginTop:1,lineHeight:1}}>{co.abbr}</span>
+                      {visited&&<span style={{fontSize:7,color:'var(--green2)'}}>✓</span>}
+                    </div>
+                  );
+                })}
+                <div className="entrance-bar">▼ ENTRANCE</div>
+              </div>
+            </div>
+
+            {/* Selected company detail */}
+            {selectedCo&&(
+              <div className="co-detail" style={{borderColor:selectedCo.logoColor+'66'}}>
+                <div className="co-detail-head">
+                  <div style={{width:46,height:46,borderRadius:10,background:selectedCo.logoColor+'22',color:selectedCo.logoColor,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:16,flexShrink:0}}>{selectedCo.abbr}</div>
+                  <div style={{flex:1}}>
+                    <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:15,color:selectedCo.logoColor}}>{selectedCo.name}</div>
+                    <div style={{fontSize:11,color:'var(--text2)',marginTop:2}}>Booth {selectedCo.booth} · {selectedCo.sector}</div>
+                  </div>
+                  <button className="btn btn-ghost btn-sm" onClick={()=>setSelectedCo(null)} style={{padding:'4px 8px',fontSize:12}}>✕</button>
+                </div>
+                <div className="co-detail-body">
+                  <div style={{fontSize:12,color:'var(--text2)',marginBottom:12,lineHeight:1.6}}>
+                    {selectedCo.name} is a leading organisation in the <b style={{color:'var(--text)'}}>{selectedCo.sector}</b> space. Visit their booth to learn about graduate roles, internship opportunities, and their sustainability initiatives.
+                  </div>
+                  <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+                    <button
+                      className="btn btn-primary btn-sm"
+                      onClick={()=>connectRep(selectedCo.id)}
+                      disabled={connections.includes(selectedCo.id)}>
+                      {connections.includes(selectedCo.id)?'✓ Connected':'🤝 Connect with Rep'}
+                    </button>
+                    {boothsVisited.includes(selectedCo.id)&&<span className="pill pill-green">✓ Booth Visited</span>}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Company grid by sector */}
+            {sectorGroups.map(sector=>{
+              const coInSector=companies.filter(c=>c.sector===sector);
+              const sc=SECTOR_COLORS[sector]||{bg:'var(--bg3)',fg:'var(--text2)',border:'var(--border2)'};
+              return(
+                <div key={sector} style={{marginBottom:18}}>
+                  <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
+                    <span style={{display:'inline-block',width:8,height:8,borderRadius:'50%',background:sc.fg,flexShrink:0}}/>
+                    <span style={{fontSize:11,fontWeight:700,color:sc.fg,letterSpacing:.4}}>{sector.toUpperCase()}</span>
+                    <span style={{fontSize:10,color:'var(--text3)'}}>({coInSector.length})</span>
+                  </div>
+                  <div className="company-grid">
+                    {coInSector.map(co=>{
+                      const visited=boothsVisited.includes(co.id);
+                      return(
+                        <div key={co.id} className={`co-card${visited?' visited':''}`} onClick={()=>visitBooth(co)} style={{borderColor:visited?co.logoColor+'88':'var(--border)'}}>
+                          <div className="co-logo" style={{background:co.logoColor+'20',color:co.logoColor}}>{co.abbr}</div>
+                          <div className="co-name">{co.name}</div>
+                          <div className="co-booth">Booth {co.booth}</div>
+                          {visited&&<div style={{fontSize:9,color:'var(--green2)',marginTop:3}}>✓ Visited</div>}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* ── Q&A ── */}
+        {tab==='qa'&&(
+          <div className="section">
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:4}}>
+              <div>
+                <div className="page-title">Live Q&amp;A</div>
+                <div className="page-sub">Answer correctly to earn green points!</div>
+              </div>
+              <div style={{textAlign:'right'}}>
+                <div style={{fontSize:10,color:'var(--text2)'}}>Next question in</div>
+                <div className="qa-timer">{fmtTime(qaTimer)}</div>
+              </div>
+            </div>
+            {currentStudent&&(
+              <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:14}}>
+                <span className="pill pill-lime">⚡ {qaPoints} pts</span>
+                <span style={{fontSize:12,color:'var(--text2)'}}>Your total score</span>
+              </div>
+            )}
+            {!currentStudent&&<div className="alert alert-amber">Register &amp; check in to answer questions and earn points.</div>}
+            {qaNotif&&<div className="alert alert-green">🔔 New question released! Answer now.</div>}
+
+            {activeQA.length===0?(
+              <div className="card" style={{textAlign:'center',padding:'28px 16px'}}>
+                <div style={{fontSize:36,marginBottom:8}}>⏳</div>
+                <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,marginBottom:4}}>Waiting for next question</div>
+                <div style={{fontSize:13,color:'var(--text2)'}}>Questions are released every 30 minutes during the event</div>
+              </div>
+            ):activeQA.map(qa=>{
+              const myAns=currentStudent?qa.answered[currentStudent.id]:undefined;
+              const submitted=myAns!==undefined;
+              return(
+                <div key={qa.id} className="qa-wrap">
+                  <div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}>
+                    <span className="pill pill-lime">+{qa.points} pts</span>
+                    {submitted&&<span className="pill pill-green">Answered</span>}
+                  </div>
+                  <div style={{fontWeight:600,fontSize:15,lineHeight:1.45,marginBottom:14,color:'var(--text)'}}>{qa.question}</div>
+                  {qa.options.map((opt,i)=>{
+                    let cls='';
+                    if(submitted){
+                      if(i===myAns&&i===qa.correct)cls='correct';
+                      else if(i===myAns&&i!==qa.correct)cls='wrong';
+                      else if(i===qa.correct)cls='correct';
+                    }
+                    return(
+                      <div key={i} className={`qa-opt${cls?' '+cls:''}`} onClick={()=>answerQA(qa.id,i)}>
+                        <div className="qa-letter">{String.fromCharCode(65+i)}</div>
+                        {opt}
+                      </div>
+                    );
+                  })}
+                  {submitted&&(
+                    <div className={`alert ${myAns===qa.correct?'alert-green':'alert-amber'}`} style={{marginTop:10,marginBottom:0}}>
+                      {myAns===qa.correct?`✅ Correct! +${qa.points} pts added`:'❌ Not quite — the correct answer is highlighted above.'}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {qaList.filter(q=>!q.active).length>0&&(
+              <>
+                <div className="divider"/>
+                <div className="section-label">Upcoming Questions</div>
+                {qaList.filter(q=>!q.active).map(qa=>(
+                  <div key={qa.id} className="card" style={{opacity:.4,padding:'10px 14px'}}>
+                    <div style={{fontSize:13,fontWeight:500}}>{qa.question}</div>
+                    <div style={{fontSize:11,color:'var(--text2)',marginTop:3}}>+{qa.points} pts · Not yet active</div>
+                  </div>
+                ))}
+              </>
+            )}
+          </div>
+        )}
+
+        {/* ── ENGAGEMENT ── */}
+        {tab==='me'&&(
+          <div className="section">
+            <div className="page-title">My Engagement</div>
+            <div className="page-sub">{currentStudent?`Welcome, ${currentStudent.name.split(' ')[0]}!`:'Register to track your activity'}</div>
+            {!currentStudent&&<div className="alert alert-amber">Check in first to track your event engagement.</div>}
+
+            <div className="stats-grid">
+              <div className="stat-card">
+                <div className="stat-num" style={{color:'var(--lime)'}}>{qaPoints}</div>
+                <div className="stat-lbl">Q&amp;A Points</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-num" style={{color:'var(--green2)'}}>{boothsVisited.length}</div>
+                <div className="stat-lbl">Booths Visited</div>
+              </div>
+            </div>
+            <div className="stats-grid">
+              <div className="stat-card">
+                <div className="stat-num" style={{color:'var(--teal)'}}>{connections.length}</div>
+                <div className="stat-lbl">Connections</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-num" style={{color:'var(--amber)'}}>{photos.length}</div>
+                <div className="stat-lbl">Photos</div>
+              </div>
+            </div>
+
+            <div className="card">
+              <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
+                <span style={{fontSize:13,fontWeight:600}}>Booth Coverage</span>
+                <span style={{fontSize:12,color:'var(--text2)'}}>{boothsVisited.length}/{companies.length}</span>
+              </div>
+              <div className="prog-bar">
+                <div className="prog-fill" style={{width:`${Math.min(100,Math.round(boothsVisited.length/companies.length*100))}%`}}/>
+              </div>
+              <div style={{fontSize:11,color:'var(--text2)',marginTop:4}}>{Math.round(boothsVisited.length/companies.length*100)}% of companies visited</div>
+            </div>
+
+            {connections.length>0&&(
+              <div className="card">
+                <div style={{fontWeight:600,fontSize:13,marginBottom:10}}>🤝 Your Connections</div>
+                {connections.map(cId=>{
+                  const co=companies.find(x=>x.id===cId);
+                  return co?(
+                    <div key={cId} className="eng-row">
+                      <div style={{display:'flex',alignItems:'center',gap:8}}>
+                        <div style={{width:28,height:28,borderRadius:6,background:co.logoColor+'22',color:co.logoColor,display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700,fontFamily:"'Syne',sans-serif"}}>{co.abbr}</div>
+                        <div>
+                          <div style={{fontSize:13,fontWeight:500}}>{co.name}</div>
+                          <div style={{fontSize:10,color:'var(--text2)'}}>{co.sector}</div>
+                        </div>
+                      </div>
+                      <span className="pill pill-green" style={{fontSize:9}}>Connected</span>
+                    </div>
+                  ):null;
+                })}
+              </div>
+            )}
+
+            <div className="card">
+              <div style={{fontWeight:600,fontSize:13,marginBottom:4}}>📸 Event Photos</div>
+              <div style={{fontSize:11,color:'var(--text2)',marginBottom:10}}>Upload photos with company reps, booths or friends!</div>
+              <input type="file" accept="image/*" ref={fileRef} onChange={e=>{const f=e.target.files[0];if(f)setPhotos(p=>[...p,{url:URL.createObjectURL(f),id:Date.now()}]);}}/>
+              <div className="photo-grid">
+                {photos.map(p=>(
+                  <div key={p.id} className="photo-thumb"><img src={p.url} alt="event"/></div>
+                ))}
+                <div className="photo-add" onClick={()=>fileRef.current.click()}>
+                  <span style={{fontSize:20}}>+</span>
+                  <span>Add photo</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="divider"/>
+            <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:16,marginBottom:4}}>Ready to leave?</div>
+            <div style={{fontSize:13,color:'var(--text2)',marginBottom:12}}>Complete the post-event survey before heading out. Your feedback shapes future green career events!</div>
+            <button
+              className={`btn btn-full ${surveyDone?'btn-ghost':'btn-primary'}`}
+              onClick={()=>setShowSurvey(true)}
+              disabled={surveyDone}>
+              {surveyDone?'✅ Survey Completed — Thank you!':'📋 Take Post-Event Survey'}
+            </button>
+          </div>
+        )}
+
+        {/* ── ADMIN ── */}
+        {tab==='admin'&&(
+          <div className="section">
+            <div className="page-title">Admin Panel</div>
+            <div className="page-sub">Event Administrator Access</div>
+            {!adminUnlocked?(
+              <form onSubmit={adminLogin}>
+                <div className="card">
+                  <div className="alert alert-info" style={{marginBottom:14}}>
+                    🔒 Password protected. Default: <code style={{fontFamily:'monospace',fontSize:11,background:'var(--bg4)',padding:'2px 6px',borderRadius:4}}>{EVENT.adminPassword}</code>
+                  </div>
+                  <div className="field">
+                    <label>Admin Password</label>
+                    <input type="password" value={adminPw} onChange={e=>setAdminPw(e.target.value)} placeholder="Enter admin password" required/>
+                  </div>
+                  <button type="submit" className="btn btn-primary btn-full">Unlock Admin Panel →</button>
+                </div>
+              </form>
+            ):(
+              <>
+                <div className="tab-bar">
+                  {[{id:'qa',label:'Q&A'},{id:'survey',label:'Survey'},{id:'sched',label:'Schedule'},{id:'companies',label:'Companies'},{id:'regs',label:'Students'}].map(t=>(
+                    <button key={t.id} className={`tab-item ${adminTab===t.id?'active':''}`} onClick={()=>setAdminTab(t.id)}>{t.label}</button>
+                  ))}
+                </div>
+
+                {/* ADMIN: Q&A */}
+                {adminTab==='qa'&&(
+                  <>
+                    <div className="section-label">Questions ({qaList.length} total · {qaList.filter(q=>q.active).length} live)</div>
+                    {qaList.map(q=>(
+                      <div key={q.id} className="admin-row">
+                        <div style={{flex:1}}>
+                          <div style={{fontSize:13,fontWeight:500,marginBottom:4}}>{q.question}</div>
+                          <div style={{fontSize:11,color:'var(--text2)'}}>+{q.points} pts · {Object.keys(q.answered).length} answered</div>
+                        </div>
+                        <button className={`btn btn-sm ${q.active?'btn-danger':'btn-primary'}`} onClick={()=>toggleQA(q.id)} style={{flexShrink:0}}>
+                          {q.active?'Deactivate':'Activate'}
+                        </button>
+                      </div>
+                    ))}
+                    <div className="divider"/>
+                    <div className="section-label">Add New Question</div>
+                    <form onSubmit={addQA}>
+                      <div className="card">
+                        <div className="field"><label>Question</label><input required value={newQA.question} onChange={e=>setNewQA({...newQA,question:e.target.value})} placeholder="Type question..."/></div>
+                        {[0,1,2,3].map(i=>(
+                          <div key={i} className="field">
+                            <label>Option {String.fromCharCode(65+i)}{i===newQA.correct?' ✓ Correct':''}</label>
+                            <div style={{display:'flex',gap:6}}>
+                              <input value={newQA.options[i]} onChange={e=>{const o=[...newQA.options];o[i]=e.target.value;setNewQA({...newQA,options:o})}} placeholder={`Option ${String.fromCharCode(65+i)}`} style={{flex:1}}/>
+                              <button type="button" className="btn btn-ghost btn-sm" onClick={()=>setNewQA({...newQA,correct:i})}>✓</button>
+                            </div>
+                          </div>
+                        ))}
+                        <div className="field"><label>Points Value</label>
+                          <select value={newQA.points} onChange={e=>setNewQA({...newQA,points:Number(e.target.value)})}>
+                            {[25,50,75,100].map(p=><option key={p} value={p}>{p} pts</option>)}
+                          </select>
+                        </div>
+                        <button type="submit" className="btn btn-primary btn-full">Add Question</button>
+                      </div>
+                    </form>
+                  </>
+                )}
+
+                {/* ADMIN: SURVEY */}
+                {adminTab==='survey'&&(
+                  <>
+                    <div className="section-label">Survey Questions ({surveyQs.length})</div>
+                    {surveyQs.map((q,i)=>(
+                      <div key={q.id} className="admin-row">
+                        <div style={{flex:1}}>
+                          <span className="pill pill-muted" style={{fontSize:9,marginBottom:5,display:'inline-block'}}>{q.type}</span>
+                          <div style={{fontSize:13}}>{q.question}</div>
+                        </div>
+                      </div>
+                    ))}
+                    <div className="divider"/>
+                    <div className="section-label">Add Survey Question</div>
+                    <form onSubmit={addSQ}>
+                      <div className="card">
+                        <div className="field"><label>Question Type</label>
+                          <select value={newSQ.type} onChange={e=>setNewSQ({...newSQ,type:e.target.value})}>
+                            <option value="rating">Rating (1–5 stars)</option>
+                            <option value="text">Open Text</option>
+                          </select>
+                        </div>
+                        <div className="field"><label>Question Text</label>
+                          <textarea value={newSQ.question} onChange={e=>setNewSQ({...newSQ,question:e.target.value})} placeholder="Type your survey question..." required/>
+                        </div>
+                        <button type="submit" className="btn btn-primary btn-full">Add to Survey</button>
+                      </div>
+                    </form>
+                  </>
+                )}
+
+                {/* ADMIN: SCHEDULE */}
+                {adminTab==='sched'&&(
+                  <>
+                    <div className="section-label">Session Status</div>
+                    {schedule.map(s=>(
+                      <div key={s.id} className="admin-row">
+                        <div style={{flex:1}}>
+                          <div style={{fontSize:10,fontWeight:700,color:'var(--text2)',marginBottom:2}}>{s.time}</div>
+                          <div style={{fontSize:13,fontWeight:500}}>{s.title}</div>
+                        </div>
+                        <select
+                          value={s.status}
+                          onChange={e=>toggleSched(s.id,e.target.value)}
+                          style={{background:'var(--bg3)',border:'1px solid var(--border2)',color:'var(--text)',borderRadius:6,padding:'5px 8px',fontSize:11,fontFamily:'inherit',flexShrink:0}}>
+                          <option value="done">Done</option>
+                          <option value="active">Active</option>
+                          <option value="upcoming">Upcoming</option>
+                        </select>
+                      </div>
+                    ))}
+                  </>
+                )}
+
+                {/* ADMIN: COMPANIES */}
+                {adminTab==='companies'&&(
+                  <>
+                    <div className="section-label">Companies ({companies.length})</div>
+                    {companies.map(co=>(
+                      <div key={co.id} className="admin-row">
+                        <div style={{width:32,height:32,borderRadius:6,background:co.logoColor+'22',color:co.logoColor,display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700,fontFamily:"'Syne',sans-serif",flexShrink:0}}>{co.abbr}</div>
+                        <div style={{flex:1,marginLeft:10}}>
+                          <div style={{fontSize:13,fontWeight:600}}>{co.name}</div>
+                          <div style={{fontSize:11,color:'var(--text2)'}}>{co.sector} · Booth {co.booth}</div>
+                        </div>
+                        <span className="pill pill-green" style={{fontSize:9,flexShrink:0}}>{co.booth}</span>
+                      </div>
+                    ))}
+                    {addCoMode?(
+                      <form onSubmit={addCo}>
+                        <div className="card" style={{marginTop:8}}>
+                          <div className="section-label">New Company</div>
+                          <div className="field"><label>Company Name</label><input required value={newCo.name} onChange={e=>setNewCo({...newCo,name:e.target.value})} placeholder="E.g. SunPath Energy"/></div>
+                          <div className="field"><label>Abbreviation (2–3 chars)</label><input required maxLength={3} value={newCo.abbr} onChange={e=>setNewCo({...newCo,abbr:e.target.value.toUpperCase()})} placeholder="E.g. SP"/></div>
+                          <div className="field"><label>Booth Number</label><input required value={newCo.booth} onChange={e=>setNewCo({...newCo,booth:e.target.value})} placeholder="E.g. H1"/></div>
+                          <div className="field"><label>Sector</label><input required value={newCo.sector} onChange={e=>setNewCo({...newCo,sector:e.target.value})} placeholder="E.g. Renewable Energy"/></div>
+                          <div style={{display:'flex',gap:8}}>
+                            <button type="submit" className="btn btn-primary" style={{flex:1}}>Add Company</button>
+                            <button type="button" className="btn btn-ghost" onClick={()=>setAddCoMode(false)}>Cancel</button>
+                          </div>
+                        </div>
+                      </form>
+                    ):(
+                      <button className="btn btn-outline btn-full" style={{marginTop:8}} onClick={()=>setAddCoMode(true)}>+ Add Company</button>
+                    )}
+                  </>
+                )}
+
+                {/* ADMIN: REGISTRATIONS */}
+                {adminTab==='regs'&&(
+                  <>
+                    <div className="section-label">Registered Students ({students.length})</div>
+                    {students.length===0?(
+                      <div className="card" style={{textAlign:'center',padding:24}}>
+                        <div style={{fontSize:13,color:'var(--text2)'}}>No registrations yet</div>
+                      </div>
+                    ):students.map(s=>(
+                      <div key={s.id} className="admin-row">
+                        <div style={{flex:1}}>
+                          <div style={{fontSize:13,fontWeight:600}}>{s.name}</div>
+                          <div style={{fontSize:11,color:'var(--text2)'}}>{s.studentId} · {s.admYear} · {s.programme.replace('Bachelor of ','').replace('Engineering','Eng').split('(')[1]?.replace(')','') || s.programme.split(' ').slice(-2).join(' ')}</div>
+                          <div style={{fontSize:10,color:'var(--green)',marginTop:3,letterSpacing:'.5px'}}>{s.qrData}</div>
+                        </div>
+                        <span className="pill pill-green" style={{fontSize:9,flexShrink:0}}>Registered</span>
+                      </div>
+                    ))}
+                    <div className="divider"/>
+                    <button className="btn btn-ghost btn-full" onClick={()=>setAdminUnlocked(false)}>🔒 Lock Admin Panel</button>
+                  </>
+                )}
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* SURVEY OVERLAY */}
+      {showSurvey&&(
+        <div className="overlay">
+          <div className="overlay-card">
+            {!surveyDone?(
+              <>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
+                  <div>
+                    <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:18,color:'var(--text)'}}>Post-Event Survey</div>
+                    <div style={{fontSize:12,color:'var(--text2)',marginTop:2}}>EGC 2026 — takes ~2 minutes</div>
+                  </div>
+                  <button className="btn btn-ghost btn-sm" onClick={()=>setShowSurvey(false)} style={{padding:'5px 9px'}}>✕</button>
+                </div>
+                {surveyQs.map((q,i)=>(
+                  <div key={q.id} className="survey-q" style={{marginBottom:18}}>
+                    <div style={{fontSize:13,fontWeight:600,marginBottom:8,lineHeight:1.4}}>{i+1}. {q.question}</div>
+                    {q.type==='rating'?(
+                      <div>
+                        <div className="rating-row">
+                          {[1,2,3,4,5].map(r=>(
+                            <button key={r} className={`rating-btn${surveyAnswers[q.id]===r?' sel':''}`} onClick={()=>setSurveyAnswers(a=>({...a,[q.id]:r}))}>{r}</button>
+                          ))}
+                        </div>
+                        <div style={{display:'flex',justifyContent:'space-between',marginTop:4,fontSize:10,color:'var(--text3)'}}>
+                          <span>Poor</span><span>Excellent</span>
+                        </div>
+                      </div>
+                    ):(
+                      <textarea
+                        style={{width:'100%',background:'var(--bg3)',border:'1px solid var(--border2)',color:'var(--text)',borderRadius:8,padding:10,fontSize:13,fontFamily:'inherit',resize:'vertical',outline:'none'}}
+                        rows={3}
+                        value={surveyAnswers[q.id]||''}
+                        onChange={e=>setSurveyAnswers(a=>({...a,[q.id]:e.target.value}))}
+                        placeholder="Your answer..."/>
+                    )}
+                  </div>
+                ))}
+                <button className="btn btn-primary btn-full" onClick={submitSurvey}>Submit Survey →</button>
+              </>
+            ):(
+              <div style={{textAlign:'center',padding:'24px 0'}}>
+                <div style={{fontSize:52,marginBottom:12}}>🌿</div>
+                <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:22,marginBottom:8,color:'var(--green)'}}>Thank you!</div>
+                <div style={{fontSize:14,color:'var(--text2)',marginBottom:20,lineHeight:1.6}}>Your feedback has been recorded. Together we're building a greener future. See you at EGC 2027!</div>
+                <button className="btn btn-primary" onClick={()=>setShowSurvey(false)}>Close</button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* BOTTOM NAV */}
+      <div className="bottom-nav">
+        {[
+          {id:'home',label:'Register',icon:<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>},
+          {id:'schedule',label:'Schedule',icon:<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>},
+          {id:'companies',label:'Booths',icon:<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2M8 11h8M8 15h5"/></svg>},
+          {id:'qa',label:'Q&A',icon:<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>},
+          {id:'me',label:'Me',icon:<svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>},
+          {id:'admin',label:'Admin',icon:<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>},
+        ].map(n=>(
+          <button key={n.id} className={`nav-btn ${tab===n.id?'active':''}`} onClick={()=>setTab(n.id)}>
+            <div className="nav-icon">{n.icon}</div>
+            <span>{n.label}</span>
+            {n.id==='qa'&&activeQA.length>0&&<span className="nav-badge">{activeQA.length}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.render(<App/>, document.getElementById('root'));
+</script>
+</body>
+</html>
